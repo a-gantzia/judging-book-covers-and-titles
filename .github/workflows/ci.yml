@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  notebook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install nbformat ruff
+      - name: Notebook is valid nbformat
+        run: python -c "import nbformat; nbformat.validate(nbformat.read('Judging_book_covers.ipynb', as_version=4)); print('ok')"
+      - name: No syntax errors or undefined names
+        run: ruff check --select E9,F63,F7,F82 .
