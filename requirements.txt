@@ -1,0 +1,13 @@
+# Packages imported by Judging_book_covers.ipynb (tested on Google Colab, Python 3.10, 2024).
+beautifulsoup4>=4.12
+matplotlib>=3.7
+numpy>=1.25,<2
+optuna>=3.5
+pandas>=2.0
+pillow>=10.0
+requests>=2.31
+scikit-learn>=1.3
+tensorflow>=2.15,<2.16
+torch>=2.1
+torchvision>=0.16
+tqdm>=4.66
